@@ -29,7 +29,7 @@ import {
 } from '../assets/js/conteudo.js';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SITE_URL = (process.env.SITE_URL || 'https://andreoliveiracalazans-alt.github.io/base/').replace(/\/?$/, '/');
+const SITE_URL = (process.env.SITE_URL || 'https://andrecalazans.com.br/').replace(/\/?$/, '/');
 const WHATSAPP = '5521987609110';
 const OG_PADRAO = `${SITE_URL}assets/img/og-conteudos.png`;
 const AUTOR = {

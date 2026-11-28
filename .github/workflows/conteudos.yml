@@ -35,7 +35,7 @@ jobs:
 
       - name: Gerar páginas
         env:
-          SITE_URL: https://andreoliveiracalazans-alt.github.io/base/
+          SITE_URL: https://andrecalazans.com.br/
         run: node scripts/gerar-conteudos.mjs
 
       - name: Publicar alterações
