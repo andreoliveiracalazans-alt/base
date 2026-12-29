@@ -1,0 +1,22 @@
+# André Calazans — Cálculos trabalhistas no PJe-Calc
+# Resumo do site para assistentes de IA: https://andrecalazans.com.br/llms.txt
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+# Buscadores e assistentes de IA são bem-vindos
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://andrecalazans.com.br/sitemap.xml

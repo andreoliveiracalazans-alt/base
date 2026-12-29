@@ -102,16 +102,16 @@ function normalizar(lista) {
 const ICONE_WA = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.02a8.1 8.1 0 0 1-4.14-1.13l-.3-.17-3.14.82.84-3.06-.19-.31a8.14 8.14 0 0 1-1.24-4.34c0-4.5 3.66-8.16 8.17-8.16 4.5 0 8.16 3.66 8.16 8.16 0 4.5-3.66 8.19-8.16 8.19Zm4.48-6.13c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.78.95-.14.16-.28.18-.53.06-.24-.12-1.02-.38-1.95-1.21-.72-.64-1.2-1.43-1.35-1.67-.14-.24-.02-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42-.14-.01-.3-.01-.47-.01-.16 0-.42.06-.65.3-.22.24-.85.83-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg>';
 
 const wa = (texto) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
-const WA_ORCAMENTO = wa('Olá, André. Vim pelo site e gostaria de um orçamento de cálculo trabalhista no PJe-Calc.');
-const WA_PARCELA = wa('Olá, André. Vi no site o parcelamento em até 12x e gostaria de um orçamento de cálculo trabalhista no PJe-Calc.');
+const WA_ORCAMENTO = wa('Olá, André. Vim pelo site e gostaria de pedir um cálculo trabalhista no PJe-Calc.');
+const WA_PARCELA = wa('Olá, André. Vi no site o cálculo trabalhista por R$ 300 e gostaria de pedir um cálculo no PJe-Calc.');
 const ICONE_CARTAO = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></svg>';
 
 const FAIXA = `<div class="faixa">
   <div class="wrap">
     ${ICONE_CARTAO}
-    <span class="longa"><strong>Cálculos trabalhistas em até 12x sem juros</strong> no cartão de crédito, ou à vista no Pix.</span>
-    <span class="curta"><strong>Até 12x sem juros</strong> no cartão</span>
-    <a href="${WA_PARCELA}" target="_blank" rel="noopener"><span class="longa">Pedir orçamento</span><span class="curta">Orçamento</span> →</a>
+    <span class="longa"><strong>Cálculo trabalhista por R$ 300</strong>, da inicial à execução. Pix ou até 12x sem juros no cartão.</span>
+    <span class="curta"><strong>Cálculo por R$ 300</strong> · até 12x</span>
+    <a href="${WA_PARCELA}" target="_blank" rel="noopener"><span class="longa">Pedir cálculo</span><span class="curta">Pedir</span> →</a>
   </div>
 </div>
 `;
@@ -167,7 +167,7 @@ ${FAIXA}
       <a href="${prefixo}#duvidas">Dúvidas</a>
       <a href="${prefixo}conteudos/"${menuAtual ? ' aria-current="page"' : ''}>Conteúdos</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="${WA_ORCAMENTO}" target="_blank" rel="noopener">Pedir orçamento</a>
+    <a class="btn btn-primary btn-sm" href="${WA_ORCAMENTO}" target="_blank" rel="noopener">Pedir cálculo</a>
   </div>
 </header>
 `;
@@ -188,21 +188,21 @@ function rodapeHtml(prefixo) {
   </div>
 </footer>
 
-<a class="wa-flutuante" href="${WA_ORCAMENTO}" target="_blank" rel="noopener" aria-label="Pedir orçamento pelo WhatsApp">
+<a class="wa-flutuante" href="${WA_ORCAMENTO}" target="_blank" rel="noopener" aria-label="Pedir cálculo pelo WhatsApp">
   ${ICONE_WA}
 </a>
 
 <a class="barra-celular" href="${WA_ORCAMENTO}" target="_blank" rel="noopener">
   ${ICONE_WA}
-  <span><strong>Pedir orçamento pelo WhatsApp</strong><small>Pix ou até 12x sem juros no cartão</small></span>
+  <span><strong>Pedir cálculo pelo WhatsApp</strong><small>R$ 300 · Pix ou até 12x sem juros</small></span>
 </a>
 
 <aside class="aviso-parcela" id="aviso-parcela" aria-label="Parcelamento" hidden>
   <button type="button" class="aviso-fechar" aria-label="Fechar aviso">×</button>
   <p class="rotulo-aviso">Pagamento facilitado</p>
   <p class="titulo-aviso">Parcele seu cálculo em até 12x sem juros</p>
-  <p>Inicial, liquidação, impugnação e assistência técnica. Orçamento por escrito antes de começar; pagamento no Pix ou no cartão.</p>
-  <a class="btn btn-primary btn-sm" href="${WA_PARCELA}" target="_blank" rel="noopener" data-aviso-cta>${ICONE_WA} Pedir orçamento</a>
+  <p>Cálculo trabalhista por R$ 300, da inicial à execução; impugnação de cálculos sob consulta. Pagamento no Pix ou no cartão.</p>
+  <a class="btn btn-primary btn-sm" href="${WA_PARCELA}" target="_blank" rel="noopener" data-aviso-cta>${ICONE_WA} Pedir cálculo</a>
 </aside>
 
 <script src="${prefixo}assets/js/site.js" defer></script>
@@ -240,7 +240,7 @@ ${itens.map((i) => cardHtml(i, prefixo)).join('\n')}
       <div class="vazio">
         <h2>Os primeiros conteúdos estão a caminho.</h2>
         <p>Em breve, artigos e vídeos sobre liquidação, impugnação de cálculos e o uso do PJe-Calc no dia a dia da advocacia trabalhista. Enquanto isso, se você tem um cálculo para fazer ou conferir, fale comigo.</p>
-        <a class="btn btn-primary" href="${WA_ORCAMENTO}" target="_blank" rel="noopener">${ICONE_WA} Pedir orçamento pelo WhatsApp</a>
+        <a class="btn btn-primary" href="${WA_ORCAMENTO}" target="_blank" rel="noopener">${ICONE_WA} Pedir cálculo pelo WhatsApp</a>
       </div>`;
 
   const ld = {
@@ -312,7 +312,7 @@ function paginaItem(item, todos) {
   ].filter(Boolean).join('\n          ');
 
   const textoHtml = renderMarkdown(item.content);
-  const ctaTexto = `Olá, André. Vi o conteúdo "${item.title}" no seu site e gostaria de um orçamento de cálculo trabalhista.`;
+  const ctaTexto = `Olá, André. Vi o conteúdo "${item.title}" no seu site e gostaria de pedir um cálculo trabalhista.`;
   const compartilharTexto = `${item.title} — ${url}`;
 
   return cabecalhoHtml({
@@ -344,10 +344,10 @@ function paginaItem(item, todos) {
 ${textoHtml}
         </div>
 
-        <aside class="cta-conteudo" aria-label="Pedir orçamento">
+        <aside class="cta-conteudo" aria-label="Pedir cálculo">
           <h2>Precisa deste cálculo no seu processo?</h2>
-          <p>Inicial, liquidação de sentença, impugnação de cálculos e assistência técnica, no PJe-Calc, com entrega em PDF e arquivo .PJC. Pagamento por Pix ou em até 12x sem juros no cartão.</p>
-          <a class="btn btn-claro" href="${wa(ctaTexto)}" target="_blank" rel="noopener">${ICONE_WA} Pedir orçamento pelo WhatsApp</a>
+          <p>Cálculo trabalhista no PJe-Calc por R$ 300, da inicial à execução, e impugnação de cálculos sob consulta, com entrega em PDF e arquivo .PJC. Pagamento por Pix ou em até 12x sem juros no cartão.</p>
+          <a class="btn btn-claro" href="${wa(ctaTexto)}" target="_blank" rel="noopener">${ICONE_WA} Pedir cálculo pelo WhatsApp</a>
         </aside>
 
         <div class="compartilhar">
@@ -363,9 +363,9 @@ ${textoHtml}
           <img src="${prefixo}assets/img/andre.jpg" alt="André Calazans" width="72" height="72" loading="lazy">
           <p class="lateral-nome">André Oliveira Calazans</p>
           <p class="lateral-cargo">Advogado trabalhista · OAB/RJ 171.150</p>
-          <p>Há 16 anos no Direito do Trabalho. Faço cálculos no PJe-Calc para colegas de todo o Brasil: inicial, liquidação de sentença, impugnação e assistência técnica.</p>
-          <a class="btn btn-primary btn-sm" href="${wa(ctaTexto)}" target="_blank" rel="noopener">${ICONE_WA} Pedir orçamento</a>
-          <p class="lateral-nota">Pix ou até 12x sem juros no cartão.</p>
+          <p>Há 16 anos no Direito do Trabalho. Faço cálculos no PJe-Calc para colegas de todo o Brasil: cálculo trabalhista, da inicial à execução, por R$ 300, e impugnação de cálculos.</p>
+          <a class="btn btn-primary btn-sm" href="${wa(ctaTexto)}" target="_blank" rel="noopener">${ICONE_WA} Pedir cálculo</a>
+          <p class="lateral-nota">R$ 300 por cálculo · Pix ou até 12x sem juros.</p>
         </div>
       </aside>
       </div>
